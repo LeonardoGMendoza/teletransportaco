@@ -28,6 +28,14 @@ import { bootstrapApplication } from '@angular/platform-browser';
     <input type="range" min="0" max="99.9" step="0.1" [value]="v()" (input)="v.set(+$any($event.target).value)">
   </label>
   <p>1 ano na nave equivale a <strong>{{ anos().toFixed(2) }}</strong> anos na Terra.</p>
+
+  <h2>Ciência e imaginação</h2>
+  <h3>Já demonstrado</h3>
+  <ul><li>Teletransporte do estado de partículas.</li><li>O tempo passa mais devagar em alta velocidade.</li></ul>
+  <h3>Ainda é só teoria</h3>
+  <ul><li>Buracos de minhoca: nunca observados.</li></ul>
+  <h3>Minha imaginação</h3>
+  <ul><li>Teletransportar objetos.</li><li>Trazer números do futuro.</li></ul>
 </main>`,
   styles: `
 main{max-width:34rem;margin:auto;padding:1.5rem}
