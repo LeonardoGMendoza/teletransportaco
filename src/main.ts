@@ -1,4 +1,4 @@
-import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
+import { Component, ElementRef, afterNextRender, viewChild, provideZonelessChangeDetection, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
 @Component({
@@ -7,6 +7,10 @@ import { bootstrapApplication } from '@angular/platform-browser';
 <main>
   <h1>Laboratório de teletransporte e tempo</h1>
   <p>Simulação educativa: nada real é transportado.</p>
+
+  <h2>Buraco de minhoca em 3D</h2>
+  <canvas #tela width="600" height="600" aria-label="Animação artística de um túnel" style="width:100%"></canvas>
+  <p>Desenho artístico. Nunca foi observado um buraco de minhoca.</p>
 
   <h2>Teletransporte quântico</h2>
   <label>Chance de o estado de Alice ser medido como 0: {{ p() }}%
@@ -43,7 +47,35 @@ input{display:block;width:100%;margin:.5rem 0 1rem}
 button{font:inherit;width:100%;padding:.8rem;border:0;border-radius:.4rem;background:#f2c230;color:#12251d;cursor:pointer}`,
 })
 class App {
+  tela = viewChild.required<ElementRef<HTMLCanvasElement>>('tela');
   p = signal(70);
+
+  constructor() {
+    afterNextRender(() => {
+      const c = this.tela().nativeElement.getContext('2d')!;
+      const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const desenhar = (t: number) => {
+        c.fillStyle = '#05140f';
+        c.fillRect(0, 0, 600, 600);
+        for (let i = 40; i > 0; i--) {
+          const z = i - ((t / 400) % 1);
+          const raio = 900 / (z + 2);
+          const x = 300 + Math.sin(t / 1500 + z / 6) * z * 3;
+          const y = 300 + Math.cos(t / 1900 + z / 7) * z * 3;
+          c.strokeStyle = `hsl(${(z * 9 + t / 30) % 360} 80% 60% / ${1 - z / 42})`;
+          c.lineWidth = 2;
+          c.beginPath();
+          for (let k = 0; k <= 16; k++) {
+            const a = (k / 16) * 2 * Math.PI + z / 8 + t / 3000;
+            c.lineTo(x + raio * Math.cos(a), y + raio * Math.sin(a));
+          }
+          c.stroke();
+        }
+        if (!parado) requestAnimationFrame(desenhar);
+      };
+      requestAnimationFrame(desenhar);
+    });
+  }
   v = signal(99);
   bits = signal('');
   anos = () => 1 / Math.sqrt(1 - (this.v() / 100) ** 2);
