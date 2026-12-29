@@ -24,6 +24,11 @@ import { bootstrapApplication } from '@angular/platform-browser';
     <p>A cápsula abre em 02/01/2027. Ela confere o resultado, não faz previsão.</p>
   }
 
+  <h2>Meu jogo no passado</h2>
+  <p>Contado em 3.099 concursos, até 15/12/2026: nenhuma sena, nenhuma quina, 3 quadras e 27 ternos.</p>
+  <ul><li>04/08/2010: 8, 11, 48, 53</li><li>31/12/2016: 5, 11, 24, 53</li><li>16/12/2020: 8, 11, 48, 53</li></ul>
+  <p>O passado não indica o próximo sorteio.</p>
+
   <h2>Teletransporte quântico</h2>
   <label>Chance de o estado de Alice ser medido como 0: {{ p() }}%
     <input type="range" min="0" max="100" [value]="p()" (input)="mudar(+$any($event.target).value)">
