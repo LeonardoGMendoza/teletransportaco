@@ -12,6 +12,18 @@ import { bootstrapApplication } from '@angular/platform-browser';
   <canvas #tela width="600" height="600" aria-label="Animação artística de um túnel" style="width:100%"></canvas>
   <p>Desenho artístico. Nunca foi observado um buraco de minhoca.</p>
 
+  <h2>Cápsula do tempo</h2>
+  <p>Meu jogo, guardado em 28/12/2026: <strong>{{ jogo.join(' - ') }}</strong></p>
+  <ul><li>Sena: 1 em 50.063.860</li><li>Quina: 1 em 154.518</li><li>Quadra: 1 em 2.332</li></ul>
+  @if (aberta) {
+    <label>Digite as 6 dezenas do resultado oficial
+      <input (input)="conferir($any($event.target).value)">
+    </label>
+    <p aria-live="polite">{{ acertos() }}</p>
+  } @else {
+    <p>A cápsula abre em 02/01/2027. Ela confere o resultado, não faz previsão.</p>
+  }
+
   <h2>Teletransporte quântico</h2>
   <label>Chance de o estado de Alice ser medido como 0: {{ p() }}%
     <input type="range" min="0" max="100" [value]="p()" (input)="mudar(+$any($event.target).value)">
@@ -49,6 +61,14 @@ button{font:inherit;width:100%;padding:.8rem;border:0;border-radius:.4rem;backgr
 class App {
   tela = viewChild.required<ElementRef<HTMLCanvasElement>>('tela');
   p = signal(70);
+  jogo = [5, 8, 11, 24, 48, 53];
+  aberta = Date.now() >= Date.parse('2027-01-02T00:00:00-03:00');
+  acertos = signal('');
+
+  conferir(texto: string) {
+    const n = [...new Set((texto.match(/\d+/g) ?? []).map(Number).filter(x => x >= 1 && x <= 60))];
+    this.acertos.set(n.length === 6 ? `Você acertou ${n.filter(x => this.jogo.includes(x)).length} de 6.` : '');
+  }
 
   constructor() {
     afterNextRender(() => {
